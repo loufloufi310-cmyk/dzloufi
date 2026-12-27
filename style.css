@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+  --ink: #070607;
+  --stone: #151213;
+  --line: #322a2b;
+  --silver: #e4e1e0;
+  --ash: #a9a2a1;
+  --red: #ff2a22;
+  --pad: clamp(1rem, 4vw, 3.5rem);
+  --head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Barlow", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--ink); color: var(--silver); font: 400 1.0625rem/1.6 var(--body); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+h1, h2, h3, h4 { font-family: var(--head); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 700; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 700; }
+h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; }
+h4 { font-size: 1.375rem; font-weight: 600; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--silver); color: var(--ink); padding: .6rem 1rem; }
+
+.bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .6rem var(--pad);
+  background: var(--ink); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: .65rem; font: 700 1.5rem/1 var(--head); text-decoration: none; }
+nav { display: flex; gap: .25rem; }
+nav a { padding: .65rem .75rem; text-decoration: none; font-weight: 500; }
+nav a:hover, .brand:hover { color: var(--red); }
+
+.hero picture img { width: 100%; }
+.intro {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end;
+  padding: clamp(1.75rem, 4vw, 3.5rem) var(--pad);
+}
+.intro p { margin: 0; color: var(--ash); max-width: 48ch; }
+
+.work { padding: clamp(1.5rem, 4vw, 3rem) var(--pad) clamp(3rem, 7vw, 6rem); }
+.note { margin: .6rem 0 1.25rem; color: var(--ash); max-width: 60ch; }
+.jump { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.jump a { display: inline-block; padding: .5rem 0; font-weight: 500; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.jump a:hover { color: var(--red); }
+
+.group { padding-top: clamp(2.25rem, 4vw, 3.5rem); }
+.group h3 { margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+.card { grid-column: span 2; text-decoration: none; }
+.big { grid-column: span 3; }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--stone); }
+.card:hover img { outline: 2px solid var(--red); }
+.card h4 { padding-top: .75rem; }
+.card:hover h4 { color: var(--red); }
+.card p { margin: .2rem 0 0; color: var(--ash); }
+.all { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
+.all a { font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.15 var(--head); text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.all a:hover { color: var(--red); }
+
+.contact { padding: clamp(2.5rem, 6vw, 5rem) var(--pad); background: var(--stone); }
+.contact p { margin: .6rem 0 .75rem; color: var(--ash); }
+.mail {
+  font: 700 clamp(1.5rem, 5vw, 3rem)/1.15 var(--head);
+  text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.mail:hover { color: var(--red); }
+
+footer { padding: 1.25rem var(--pad); color: var(--ash); }
+footer p { margin: 0; }
+
+@media (max-width: 1000px) {
+  .card, .big { grid-column: span 3; }
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .intro { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .card, .big, .card:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
